@@ -31,16 +31,14 @@ fun <A, B, T : Puzzle<A, B>> execute(clazz: KClass<T>) {
             files.forEach { file ->
                 println("File: $file")
 
+                val inputOne = clazz.java.getResourceAsStream(file)!!.bufferedReader().readLines().let { instance.parse(it) }
                 measureTime {
-                    val input = clazz.java.getResourceAsStream(file)!!.bufferedReader().readLines().let { instance.parse(it) }
-
-                    println("Part one solution is ${instance.partOne(input)}")
+                    println("Part one solution is ${instance.partOne(inputOne)}")
                 }.also { println("Part one solution took $it") }
 
+                val inputTwo = clazz.java.getResourceAsStream(file)!!.bufferedReader().readLines().let { instance.parse(it) }
                 measureTime {
-                    val input = clazz.java.getResourceAsStream(file)!!.bufferedReader().readLines().let { instance.parse(it) }
-
-                    println("Part two solution is ${instance.partTwo(input)}")
+                    println("Part two solution is ${instance.partTwo(inputTwo)}")
                 }.also { println("Part two solution took $it") }
             }
         } catch (e: Exception) {
